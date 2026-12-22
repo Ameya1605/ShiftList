@@ -23,10 +23,7 @@ export function hasActiveFilters(filter: TaskFilter): boolean {
   return filter.status !== 'all' || filter.priority !== 'any';
 }
 
-export function filterTasks(
-  tasks: readonly Task[],
-  filter: TaskFilter,
-): Task[] {
+export function filterTasks(tasks: readonly Task[], filter: TaskFilter): Task[] {
   return tasks.filter((task) => {
     if (filter.status === 'active' && task.completed) {
       return false;

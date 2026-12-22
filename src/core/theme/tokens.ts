@@ -54,6 +54,7 @@ export const sizes = {
   skeletonWidthShort: 96,
   skeletonWidthMedium: 160,
   skeletonWidthLong: 220,
+  swipeActionWidth: 88,
   maxContentWidth: 560,
 } as const;
 
@@ -121,7 +122,7 @@ export const typography = {
 } as const;
 
 export const tabularNums = {
-  fontVariant: ['tabular-nums'] as ('tabular-nums')[],
+  fontVariant: ['tabular-nums'] as 'tabular-nums'[],
 };
 
 export const iconTokens = {

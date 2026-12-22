@@ -30,10 +30,7 @@ export const authUseCases = {
 
 const remoteTaskDataSource = new FirestoreTaskDataSource(getFirebaseFirestore);
 const localTaskDataSource = new AsyncStorageTaskDataSource();
-const taskRepository = new TaskRepositoryImpl(
-  remoteTaskDataSource,
-  localTaskDataSource,
-);
+const taskRepository = new TaskRepositoryImpl(remoteTaskDataSource, localTaskDataSource);
 
 export const taskUseCases = {
   loadCachedTasks: new LoadCachedTasks(taskRepository),

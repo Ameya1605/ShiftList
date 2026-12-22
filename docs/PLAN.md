@@ -116,6 +116,7 @@ src/
 ```
 
 ### Key Architectural Rules
+
 - **Zero Firebase in `domain/` and `presentation/`**: Domain entities, repository interfaces, use cases, and pure filter/sort/group services contain pure TypeScript only. Presentation stores and screens never import `firebase/*`.
 - **Single Composition Root (`src/core/di/container.ts`)**: Instantiates Firebase services, data sources, repository implementations, and use cases in one place.
 - **Typed `Result<T, Failure>`**: Expected errors return `err(failure)` across data -> domain -> presentation boundaries rather than throwing exceptions.
@@ -126,6 +127,7 @@ src/
 ## 2. Data Model
 
 ### Domain Entities
+
 - **`AuthUser`**:
   - `uid: string`
   - `email: string`
@@ -144,6 +146,7 @@ src/
 - **`TaskSectionKey`**: `'overdue' | 'today' | 'tomorrow' | 'later'`
 
 ### Firestore Schema (`users/{uid}/tasks/{taskId}`)
+
 - `title`: `string` (1..80 chars)
 - `description`: `string` (0..500 chars)
 - `dueDate`: `Timestamp`
@@ -153,6 +156,7 @@ src/
 - `updatedAt`: `Timestamp`
 
 ### Local Cache (`AsyncStorage`)
+
 - Key: `shiftlist:tasks:${uid}`
 - Value: JSON array of serialized tasks (`dueDate`, `createdAt`, `updatedAt` as ISO-8601 strings) updated on every successful Firestore snapshot and optimistic mutation.
 

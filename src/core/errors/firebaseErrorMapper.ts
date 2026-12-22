@@ -53,13 +53,19 @@ export function mapFirebaseAuthError(error: unknown): Failure {
     const mapped = AUTH_ERROR_MESSAGES[code];
     return createFailure(mapped.code, mapped.message);
   }
-  return createFailure('auth/unknown', 'Could not complete sign-in. Try again in a moment.');
+  return createFailure(
+    'auth/unknown',
+    'Could not complete sign-in. Try again in a moment.',
+  );
 }
 
 export function mapFirestoreError(error: unknown, fallbackMessage: string): Failure {
   const code = extractFirebaseCode(error);
   if (code === 'permission-denied') {
-    return createFailure('permission-denied', 'You do not have permission to change this task.');
+    return createFailure(
+      'permission-denied',
+      'You do not have permission to change this task.',
+    );
   }
   if (code === 'not-found') {
     return createFailure('not-found', 'This task no longer exists.');

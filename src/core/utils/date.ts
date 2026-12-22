@@ -1,4 +1,12 @@
-import { format, isSameDay, isSameYear, isToday, isTomorrow, isYesterday, startOfDay } from 'date-fns';
+import {
+  format,
+  isSameDay,
+  isSameYear,
+  isToday,
+  isTomorrow,
+  isYesterday,
+  startOfDay,
+} from 'date-fns';
 
 export function normalizeToDayStart(date: Date): Date {
   return startOfDay(date);
@@ -8,7 +16,10 @@ export function formatHeaderDate(date: Date): string {
   return format(date, 'EEEE, MMM d');
 }
 
-export function formatTaskDueDate(dueDate: Date, referenceDate: Date = new Date()): string {
+export function formatTaskDueDate(
+  dueDate: Date,
+  referenceDate: Date = new Date(),
+): string {
   const normalizedDue = startOfDay(dueDate);
   const normalizedRef = startOfDay(referenceDate);
 

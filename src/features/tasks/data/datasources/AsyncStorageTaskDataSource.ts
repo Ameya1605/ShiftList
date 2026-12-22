@@ -86,9 +86,7 @@ export class AsyncStorageTaskDataSource {
     if (!Array.isArray(parsed)) {
       return [];
     }
-    return parsed
-      .map(deserializeTask)
-      .filter((task): task is Task => task !== null);
+    return parsed.map(deserializeTask).filter((task): task is Task => task !== null);
   }
 
   async saveTasks(uid: string, tasks: readonly Task[]): Promise<void> {

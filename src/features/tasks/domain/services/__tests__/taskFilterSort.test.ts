@@ -49,14 +49,12 @@ describe('taskFilterSort', () => {
     });
 
     it('filters by active and done status', () => {
-      expect(filterTasks(tasks, { status: 'active', priority: 'any' }).map((t) => t.id)).toEqual([
-        '1',
-        '4',
-      ]);
-      expect(filterTasks(tasks, { status: 'done', priority: 'any' }).map((t) => t.id)).toEqual([
-        '2',
-        '3',
-      ]);
+      expect(
+        filterTasks(tasks, { status: 'active', priority: 'any' }).map((t) => t.id),
+      ).toEqual(['1', '4']);
+      expect(
+        filterTasks(tasks, { status: 'done', priority: 'any' }).map((t) => t.id),
+      ).toEqual(['2', '3']);
     });
 
     it('combines status and priority filters', () => {
@@ -106,15 +104,18 @@ describe('taskFilterSort', () => {
     });
 
     it('marks only incomplete past-day tasks as overdue', () => {
-      expect(isTaskOverdue(makeTask({ id: '1', dueDate: yesterday, completed: false }), now)).toBe(
-        true,
-      );
-      expect(isTaskOverdue(makeTask({ id: '2', dueDate: yesterday, completed: true }), now)).toBe(
-        false,
-      );
-      expect(isTaskOverdue(makeTask({ id: '3', dueDate: todayMorning, completed: false }), now)).toBe(
-        false,
-      );
+      expect(
+        isTaskOverdue(makeTask({ id: '1', dueDate: yesterday, completed: false }), now),
+      ).toBe(true);
+      expect(
+        isTaskOverdue(makeTask({ id: '2', dueDate: yesterday, completed: true }), now),
+      ).toBe(false);
+      expect(
+        isTaskOverdue(
+          makeTask({ id: '3', dueDate: todayMorning, completed: false }),
+          now,
+        ),
+      ).toBe(false);
     });
 
     it('keeps completed tasks inside their corresponding date sections and omits empty groups', () => {
@@ -172,15 +173,23 @@ describe('taskFilterSort', () => {
     });
 
     it('handles empty, all-completed, and upcoming-only states', () => {
-      expect(formatTaskSummaryLine(computeTaskSummary([], now))).toBe('No tasks scheduled');
+      expect(formatTaskSummaryLine(computeTaskSummary([], now))).toBe(
+        'No tasks scheduled',
+      );
       expect(
         formatTaskSummaryLine(
-          computeTaskSummary([makeTask({ id: '1', dueDate: todayMorning, completed: true })], now),
+          computeTaskSummary(
+            [makeTask({ id: '1', dueDate: todayMorning, completed: true })],
+            now,
+          ),
         ),
       ).toBe('All tasks completed');
       expect(
         formatTaskSummaryLine(
-          computeTaskSummary([makeTask({ id: '1', dueDate: tomorrow, completed: false })], now),
+          computeTaskSummary(
+            [makeTask({ id: '1', dueDate: tomorrow, completed: false })],
+            now,
+          ),
         ),
       ).toBe('1 upcoming');
     });

@@ -32,9 +32,7 @@ function toDate(value: unknown, fallback: Date): Date {
   return fallback;
 }
 
-export function mapFirestoreTask(
-  snapshot: QueryDocumentSnapshot<DocumentData>,
-): Task {
+export function mapFirestoreTask(snapshot: QueryDocumentSnapshot<DocumentData>): Task {
   const data = snapshot.data();
   const now = new Date();
   return {
