@@ -54,13 +54,13 @@ export function SegmentedControl<T extends string>({
           >
             <View style={styles.labelRow}>
               {option.dotColor ? (
-                <View
-                  style={[styles.dot, { backgroundColor: option.dotColor }]}
-                />
+                <View style={[styles.dot, { backgroundColor: option.dotColor }]} />
               ) : null}
               <Text
                 style={[styles.label, isSelected && styles.labelSelected]}
                 numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.85}
               >
                 {option.label}
               </Text>

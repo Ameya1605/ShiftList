@@ -1,20 +1,7 @@
 import React, { ReactNode, useEffect, useState } from 'react';
-import {
-  Animated,
-  Modal,
-  Pressable,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { Animated, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  borderWidths,
-  colors,
-  radii,
-  shadows,
-  sizes,
-  spacing,
-} from '@/core/theme';
+import { borderWidths, colors, radii, shadows, sizes, spacing } from '@/core/theme';
 
 export interface BottomSheetProps {
   visible: boolean;
@@ -92,9 +79,7 @@ export function BottomSheet({
         accessibilityViewIsModal
         accessibilityLabel={accessibilityLabel}
       >
-        <Animated.View
-          style={[styles.backdrop, { opacity: backdropOpacity }]}
-        >
+        <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]}>
           <Pressable
             style={styles.backdropPress}
             onPress={onClose}

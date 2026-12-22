@@ -71,6 +71,8 @@ export function Button({
             style={[styles.label, labelStyles[variant]]}
             numberOfLines={1}
             ellipsizeMode="tail"
+            adjustsFontSizeToFit
+            minimumFontScale={0.85}
           >
             {label}
           </Text>

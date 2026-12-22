@@ -1,13 +1,6 @@
 import React, { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import {
-  colors,
-  opacities,
-  radii,
-  shadows,
-  spacing,
-  typography,
-} from '@/core/theme';
+import { colors, opacities, radii, shadows, spacing, typography } from '@/core/theme';
 
 export interface SnackbarProps {
   visible: boolean;
@@ -43,10 +36,7 @@ export function Snackbar({
   }
 
   return (
-    <View
-      style={[styles.wrapper, { bottom: bottomOffset }]}
-      pointerEvents="box-none"
-    >
+    <View style={[styles.wrapper, { bottom: bottomOffset }]} pointerEvents="box-none">
       <View style={styles.container} accessibilityLiveRegion="polite">
         <Text style={styles.message} numberOfLines={2}>
           {message}

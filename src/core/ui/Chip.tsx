@@ -41,10 +41,7 @@ export function Chip({
     >
       {dotColor ? (
         <View
-          style={[
-            styles.dot,
-            { backgroundColor: selected ? colors.onAccent : dotColor },
-          ]}
+          style={[styles.dot, { backgroundColor: selected ? colors.onAccent : dotColor }]}
         />
       ) : null}
       <Text

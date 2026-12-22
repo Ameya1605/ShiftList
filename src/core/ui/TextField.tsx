@@ -26,104 +26,106 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   testID?: string;
 }
 
-export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldProps>(function TextField(
-  {
-    label,
-    error,
-    helperText,
-    showCharacterCount = false,
-    secureTextEntry = false,
-    multiline = false,
-    maxLength,
-    value,
-    onFocus,
-    onBlur,
-    testID,
-    ...rest
-  },
-  ref,
-) {
-  const [isFocused, setIsFocused] = useState(false);
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldProps>(
+  function TextField(
+    {
+      label,
+      error,
+      helperText,
+      showCharacterCount = false,
+      secureTextEntry = false,
+      multiline = false,
+      maxLength,
+      value,
+      onFocus,
+      onBlur,
+      testID,
+      ...rest
+    },
+    ref,
+  ) {
+    const [isFocused, setIsFocused] = useState(false);
+    const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
-  const hasError = Boolean(error);
-  const effectiveSecure = secureTextEntry && !isPasswordVisible;
+    const hasError = Boolean(error);
+    const effectiveSecure = secureTextEntry && !isPasswordVisible;
 
-  return (
-    <View style={styles.container}>
-      <View style={styles.labelRow}>
-        <Text style={styles.label}>{label}</Text>
-        {showCharacterCount && typeof maxLength === 'number' ? (
-          <Text style={styles.counter}>
-            {(value ?? '').length}/{maxLength}
+    return (
+      <View style={styles.container}>
+        <View style={styles.labelRow}>
+          <Text style={styles.label}>{label}</Text>
+          {showCharacterCount && typeof maxLength === 'number' ? (
+            <Text style={styles.counter}>
+              {(value ?? '').length}/{maxLength}
+            </Text>
+          ) : null}
+        </View>
+
+        <View
+          style={[
+            styles.inputWrapper,
+            multiline && styles.inputWrapperMultiline,
+            isFocused && styles.inputWrapperFocused,
+            hasError && styles.inputWrapperError,
+          ]}
+        >
+          <TextInput
+            ref={ref}
+            value={value}
+            maxLength={maxLength}
+            multiline={multiline}
+            secureTextEntry={effectiveSecure}
+            placeholderTextColor={colors.inkSubtle}
+            selectionColor={colors.accent}
+            textAlignVertical={multiline ? 'top' : 'center'}
+            testID={testID}
+            onFocus={(event) => {
+              setIsFocused(true);
+              onFocus?.(event);
+            }}
+            onBlur={(event) => {
+              setIsFocused(false);
+              onBlur?.(event);
+            }}
+            style={[styles.input, multiline && styles.inputMultiline]}
+            {...rest}
+          />
+
+          {secureTextEntry ? (
+            <Pressable
+              onPress={() => setIsPasswordVisible((prev) => !prev)}
+              accessibilityRole="button"
+              accessibilityLabel={isPasswordVisible ? 'Hide password' : 'Show password'}
+              style={styles.toggleButton}
+            >
+              {isPasswordVisible ? (
+                <EyeOff
+                  size={iconTokens.size}
+                  strokeWidth={iconTokens.strokeWidth}
+                  color={colors.inkMuted}
+                />
+              ) : (
+                <Eye
+                  size={iconTokens.size}
+                  strokeWidth={iconTokens.strokeWidth}
+                  color={colors.inkMuted}
+                />
+              )}
+            </Pressable>
+          ) : null}
+        </View>
+
+        {hasError ? (
+          <Text style={styles.errorText} accessibilityLiveRegion="polite">
+            {error}
           </Text>
+        ) : helperText ? (
+          <Text style={styles.helperText}>{helperText}</Text>
         ) : null}
       </View>
-
-      <View
-        style={[
-          styles.inputWrapper,
-          multiline && styles.inputWrapperMultiline,
-          isFocused && styles.inputWrapperFocused,
-          hasError && styles.inputWrapperError,
-        ]}
-      >
-        <TextInput
-          ref={ref}
-          value={value}
-          maxLength={maxLength}
-          multiline={multiline}
-          secureTextEntry={effectiveSecure}
-          placeholderTextColor={colors.inkSubtle}
-          selectionColor={colors.accent}
-          textAlignVertical={multiline ? 'top' : 'center'}
-          testID={testID}
-          onFocus={(event) => {
-            setIsFocused(true);
-            onFocus?.(event);
-          }}
-          onBlur={(event) => {
-            setIsFocused(false);
-            onBlur?.(event);
-          }}
-          style={[styles.input, multiline && styles.inputMultiline]}
-          {...rest}
-        />
-
-        {secureTextEntry ? (
-          <Pressable
-            onPress={() => setIsPasswordVisible((prev) => !prev)}
-            accessibilityRole="button"
-            accessibilityLabel={isPasswordVisible ? 'Hide password' : 'Show password'}
-            style={styles.toggleButton}
-          >
-            {isPasswordVisible ? (
-              <EyeOff
-                size={iconTokens.size}
-                strokeWidth={iconTokens.strokeWidth}
-                color={colors.inkMuted}
-              />
-            ) : (
-              <Eye
-                size={iconTokens.size}
-                strokeWidth={iconTokens.strokeWidth}
-                color={colors.inkMuted}
-              />
-            )}
-          </Pressable>
-        ) : null}
-      </View>
-
-      {hasError ? (
-        <Text style={styles.errorText} accessibilityLiveRegion="polite">
-          {error}
-        </Text>
-      ) : helperText ? (
-        <Text style={styles.helperText}>{helperText}</Text>
-      ) : null}
-    </View>
-  );
-});
+    );
+  },
+);
 
 const styles = StyleSheet.create({
   container: {
